@@ -1,10 +1,8 @@
-# راهنمای استفاده از دکوراتور Paginate
+# Pagination نمونه در این ریپازیتوری
 
-دکوراتور `@Paginate()` یک راه‌حل ساده و قدرتمند برای پیاده‌سازی صفحه‌بندی در API‌های NestJS است. این دکوراتور به صورت خودکار صفحه‌بندی را برای لیست‌ها مدیریت می‌کند.
+`@Paginate()` همراه `PaginationInterceptor` نمونه‌ای آموزشی برای صفحه‌بندی **آرایهٔ موجود در حافظه** است. این پیاده‌سازی کل آرایه را می‌گیرد و سپس برش می‌دهد؛ برای دادهٔ واقعی و بزرگ، صفحه‌بندی باید در query پایگاه‌داده انجام شود.
 
-## نصب و راه‌اندازی
-
-برای استفاده از این دکوراتور، ابتدا باید `PaginationInterceptor` را در ماژول اصلی برنامه ثبت کنید:
+نمونهٔ ثبت سراسری در برنامهٔ NestJS:
 
 ```typescript
 import { Module } from '@nestjs/common';
@@ -12,11 +10,9 @@ import { APP_INTERCEPTOR } from '@nestjs/core';
 import { PaginationInterceptor } from './packages/core/interceptors/pagination.interceptor';
 
 @Module({
-  providers: [
-    {
-      provide: APP_INTERCEPTOR,
-      useClass: PaginationInterceptor,
-    },
-  ],
+  providers: [{ provide: APP_INTERCEPTOR, useClass: PaginationInterceptor }],
 })
 export class AppModule {}
+```
+
+کنترلرهای integration در `test/integration/paginate.integration.spec.ts` حالت پیش‌فرض، پارامتر سفارشی و خروجی غیرآرایه‌ای را نشان می‌دهند. برای دیتابیس، `page/limit` را validate و محدود کنید، `skip/take` یا cursor را در query به‌کار ببرید و count را فقط در صورت نیاز محاسبه کنید.

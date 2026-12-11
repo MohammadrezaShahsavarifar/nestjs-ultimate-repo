@@ -28,7 +28,7 @@ export class AuthService {
   async validateUser(username: string, password: string): Promise<any> {
     const user = await this.userRepository.findOne({ 
       where: { username },
-      relations: ['roles', 'roles.permissions']
+      relations: { roles: { permissions: true } }
     });
     
     if (user && await this.comparePasswords(password, user.password)) {
@@ -94,7 +94,7 @@ export class AuthService {
   async refreshToken(token: string) {
     const refreshTokenEntity = await this.refreshTokenRepository.findOne({
       where: { token, isRevoked: false },
-      relations: ['user', 'user.roles', 'user.roles.permissions'],
+      relations: { user: { roles: { permissions: true } } },
     });
 
     if (!refreshTokenEntity) {
@@ -151,7 +151,7 @@ export class AuthService {
   async getUserProfile(userId: number) {
     const user = await this.userRepository.findOne({
       where: { id: userId },
-      relations: ['roles', 'roles.permissions'],
+      relations: { roles: { permissions: true } },
     });
     
     if (!user) {

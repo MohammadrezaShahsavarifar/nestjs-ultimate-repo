@@ -1,43 +1,65 @@
 {
   "name": "nestjs-ultimate-repo",
   "version": "1.0.0",
-  "description": "A comprehensive repository for NestJS projects",
+  "description": "A learning and reference repository for TypeScript, Node.js, NestJS, architecture, and system design",
   "keywords": [
-    "[\"nestjs\"",
-    "\"backend\"",
-    "\"real-world\"]"
+    "typescript",
+    "nodejs",
+    "nestjs",
+    "backend",
+    "architecture",
+    "system-design"
   ],
   "license": "MIT",
   "author": "Mohammadreza shahsavarifar",
   "type": "commonjs",
-  "main": "index.js",
   "directories": {
     "doc": "docs",
-    "example": "examples",
     "test": "test"
   },
   "scripts": {
-    "test": "jest"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.13",
+    "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^11.0.13",
+    "@nestjs/jwt": "^12.0.5",
+    "@nestjs/passport": "^12.0.2",
     "@nestjs/platform-express": "^11.0.13",
+    "@nestjs/swagger": "^11.4.8",
+    "@nestjs/typeorm": "^12.0.3",
+    "bcrypt": "^6.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
     "express-rate-limit": "^7.5.0",
     "jsonwebtoken": "^9.0.2",
-    "typescript": "^5.8.2"
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "passport-local": "^1.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typeorm": "^0.3.31",
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
     "@nestjs/testing": "^11.0.13",
+    "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.1",
     "@types/jest": "^29.5.14",
     "@types/jsonwebtoken": "^9.0.9",
     "@types/node": "^22.14.0",
+    "@types/passport-jwt": "^4.0.2",
+    "@types/passport-local": "^1.0.38",
     "@types/supertest": "^6.0.3",
     "jest": "^29.7.0",
     "supertest": "^7.1.0",
-    "ts-jest": "^29.3.1"
+    "ts-jest": "^29.3.1",
+    "typescript": "^5.9.3"
   }
 }

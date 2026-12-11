@@ -13,15 +13,16 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule,
     TypeOrmModule.forFeature([User, RefreshToken, Role]),
     PassportModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
-        secret: configService.get('JWT_SECRET') || 'your_jwt_secret_key_change_this_in_production',
-        signOptions: { 
-          expiresIn: configService.get('JWT_EXPIRES_IN') || '1h' 
+        secret: configService.getOrThrow<string>('JWT_SECRET'),
+        signOptions: {
+          expiresIn: configService.get('JWT_EXPIRES_IN') || '1h',
         },
       }),
     }),
@@ -33,12 +34,16 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     LocalStrategy,
     {
       provide: 'AUTH_OPTIONS',
-      useValue: {
-        jwtSecret: process.env.JWT_SECRET || 'your_jwt_secret_key_change_this_in_production',
-        jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1h',
-        refreshSecret: process.env.JWT_REFRESH_SECRET || 'your_refresh_token_secret_key_change_this_in_production',
-        refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
-      },
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        jwtSecret: configService.getOrThrow<string>('JWT_SECRET'),
+        jwtExpiresIn: configService.get('JWT_EXPIRES_IN') || '1h',
+        refreshSecret: configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
+        refreshTokenExpiresIn: configService.get<number>(
+          'JWT_REFRESH_TOKEN_TTL_SECONDS',
+          7 * 24 * 60 * 60,
+        ),
+      }),
     },
   ],
   exports: [AuthService],
