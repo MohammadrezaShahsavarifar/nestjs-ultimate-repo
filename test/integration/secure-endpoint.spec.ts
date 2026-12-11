@@ -1,7 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
 import { INestApplication, ExecutionContext, Controller, Get, UnauthorizedException } from '@nestjs/common';
-import { AppModule } from '../../src/app.module';
 import { JwtAuthGuard } from '../../packages/core/guards/jwt-auth.guard';
 import { RolesGuard } from '../../packages/core/guards/roles.guard';
 import { SecureEndpoint } from '../../packages/core/decorators/secure-endpoint.decorator';
@@ -33,7 +32,7 @@ describe('SecureEndpoint Decorator (Integration)', () => {
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
       controllers: [TestController],
-      imports: [AppModule],
+      providers: [JwtAuthGuard, RolesGuard],
     })
       .overrideGuard(JwtAuthGuard)
       .useValue({
